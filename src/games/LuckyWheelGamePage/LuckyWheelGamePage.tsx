@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import "./LuckyWheelGamePage.css";
 import { LUCKY_WHEEL_CONFIG, RARITY_LABELS, isRarePrize } from "./engine/prizeConfig";
 import { SpinService } from "./engine/spinService";
-import { SpinStore, createMemoryStorage, STARTING_BALANCE } from "./engine/store";
+import { STARTING_BALANCE } from "./engine/store";
 import { formatMultiplier, payoutFor, prizeMultiplier } from "./engine/payouts";
 import { activeSegments, prizeProbability, totalWeight } from "./engine/selectPrize";
 import type { SpinRecord, SpinResult } from "./engine/types";
@@ -35,12 +35,9 @@ function ArrowIcon() {
 }
 
 export default function LuckyWheelGamePage({ onClose }: { onClose: () => void }) {
-  // The chips live only in memory, exactly like the other games: every time the
-  // game is opened it starts with a fresh balance and an empty history.
-  const service = useMemo(
-    () => new SpinService({ store: new SpinStore(createMemoryStorage()) }),
-    [],
-  );
+  // Chips are stored in localStorage so a dice bonus awarded to the wheel
+  // survives closing and reopening the game.
+  const service = useMemo(() => new SpinService(), []);
   const segments = LUCKY_WHEEL_CONFIG.segments;
   const active = useMemo(() => activeSegments(LUCKY_WHEEL_CONFIG), []);
   const stakes = LUCKY_WHEEL_CONFIG.stakes;

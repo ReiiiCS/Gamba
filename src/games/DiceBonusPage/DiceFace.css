@@ -1,0 +1,77 @@
+.dice-face {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 6%;
+}
+
+.dice-face-cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.dice-face-cell.is-pip::after {
+  content: "";
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 26%, #4d4a42, #050505 72%);
+  box-shadow:
+    inset 0 2px 3px #000c,
+    0 1px 1px #ffffff73;
+}
+
+.die-cube {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--settle-x)) rotateY(var(--settle-y)) rotateZ(var(--settle-z));
+}
+
+.die-cube-face {
+  position: absolute;
+  inset: -2px;
+  display: block;
+  padding: 11%;
+  border-radius: 6%;
+  background: linear-gradient(145deg, #fffef6 0%, #e2dccb 58%, #b9ae92 100%);
+  box-shadow:
+    inset 0 -5px 9px #0002,
+    inset 0 4px 6px #fff9,
+    inset 0 0 0 1px #ffffff14;
+  /* Keep the inside of the cube filled: faces remain visible from behind so
+     seams and corner gaps show die material instead of the dark table. */
+  backface-visibility: visible;
+}
+
+.die-cube-front {
+  transform: translateZ(var(--die-half-size));
+}
+
+.die-cube-back {
+  transform: rotateY(180deg) translateZ(var(--die-half-size));
+  background: linear-gradient(145deg, #c8bea5 0%, #968b72 100%);
+}
+
+.die-cube-right {
+  transform: rotateY(90deg) translateZ(var(--die-half-size));
+  background: linear-gradient(145deg, #e4dcc7 0%, #b3a78a 100%);
+}
+
+.die-cube-left {
+  transform: rotateY(-90deg) translateZ(var(--die-half-size));
+  background: linear-gradient(145deg, #e4dcc7 0%, #b3a78a 100%);
+}
+
+.die-cube-top {
+  transform: rotateX(90deg) translateZ(var(--die-half-size));
+  background: linear-gradient(145deg, #fffefc 0%, #ddd4be 100%);
+}
+
+.die-cube-bottom {
+  transform: rotateX(-90deg) translateZ(var(--die-half-size));
+  background: linear-gradient(145deg, #c8bea5 0%, #968b72 100%);
+}

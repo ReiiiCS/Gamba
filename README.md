@@ -46,6 +46,10 @@ Neon Mines is a 5×5 grid with 1–24 mines, a virtual stake, and a cash-out dec
 
 Neon Blackjack follows familiar 21 rules: natural blackjack pays 3:2, an ordinary win pays 1:1, and a push returns the stake. The dealer hits on 16 or less and stands on all 17 or higher, including soft 17; the player can hit, stand, double on the first two cards, or split a pair. With basic strategy and 3:2 blackjack payouts, a normal blackjack set of rules is typically around 99.5% RTP and 0.5% house edge, but the exact percentage varies with deck and split rules. This project has no surrender or insurance and does not re-split an already split pair, so the README treats blackjack's percentage as a common-rule estimate rather than an exact measurement of the implementation.
 
+### Dice Chip Bonus
+
+The Dice Chip Bonus is a separate bonus table rather than one of the seven games. Choose one die or two, then roll: a 6 with one die doubles the chip balance of a randomly chosen game, and double six with two dice multiplies a randomly chosen game's balance by x5. Rolls are free and have no stake. The award is written to that game's own virtual balance, so it is waiting there the next time the game is opened. Like every other number in the playroom, these chips are pretend currency with no monetary value.
+
 ## What is stored in the browser
 
 Guest balances and game records are stored separately for each game in the visitor's browser profile and the current site origin. Browsers and devices do not share these values, and production and Vercel preview domains also have separate data. Progress can be cleared or edited by the visitor and is not authoritative, synchronized, or redeemable.

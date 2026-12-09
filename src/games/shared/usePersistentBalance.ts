@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 
-type BalanceStorage = Pick<Storage, "getItem" | "setItem">;
+export type BalanceStorage = Pick<Storage, "getItem" | "setItem">;
 
-function getBrowserStorage(): BalanceStorage | null {
+export function getBrowserStorage(): BalanceStorage | null {
   try {
     return typeof globalThis.localStorage === "undefined" ? null : globalThis.localStorage;
   } catch {

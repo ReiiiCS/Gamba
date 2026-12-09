@@ -6,6 +6,8 @@ import SlotGamePage from "./games/SlotGamePage/SlotGamePage";
 import PlinkoGamePage from "./games/PlinkoGamePage/PlinkoGamePage";
 import MinesGamePage from "./games/MinesGamePage/MinesGamePage";
 import BlackjackGamePage from "./games/BlackjackGamePage/BlackjackGamePage";
+import DiceBonusPage from "./games/DiceBonusPage/DiceBonusPage";
+import DiceFace from "./games/DiceBonusPage/DiceFace";
 
 type Game = {
   title: string;
@@ -200,6 +202,11 @@ function ComingSoonPage({ game, onClose }: { game: Game; onClose: () => void }) 
 
 function App() {
   const [selectedGame, setSelectedGame] = useState<Game | null>(null);
+  const [showDiceBonus, setShowDiceBonus] = useState(false);
+
+  if (showDiceBonus) {
+    return <DiceBonusPage onClose={() => setShowDiceBonus(false)} />;
+  }
 
   if (selectedGame) {
     const onClose = () => setSelectedGame(null);
@@ -277,6 +284,31 @@ function App() {
         <div className="hero-count">
           <span>01</span> / 06
         </div>
+      </section>
+
+      <section className="bonus-section" aria-labelledby="bonus-title">
+        <div className="bonus-copy">
+          <p className="section-eyebrow">CHIP BONUS</p>
+          <h2 id="bonus-title">
+            Roll the <em>bonus dice.</em>
+          </h2>
+          <p>One lucky roll can double — or multiply — the chips in a random game.</p>
+        </div>
+        <div className="bonus-visual" aria-hidden="true">
+          <span className="bonus-die bonus-die-front">
+            <DiceFace value={6} />
+          </span>
+          <span className="bonus-die bonus-die-back">
+            <DiceFace value={6} />
+          </span>
+        </div>
+        <button
+          className="open-button bonus-button"
+          onClick={() => setShowDiceBonus(true)}
+          type="button"
+        >
+          OPEN DICE BONUS <ArrowIcon />
+        </button>
       </section>
 
       <section className="games-section" id="games">

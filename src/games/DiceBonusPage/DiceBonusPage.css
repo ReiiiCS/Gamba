@@ -1,0 +1,584 @@
+.dice-page {
+  --accent: #ffc857;
+  --accent-ink: #1b1405;
+}
+
+.dice-content {
+  width: min(100%, 1040px);
+  margin: 0 auto;
+  padding: 40px 0 22px;
+}
+
+.dice-content .game-page-heading {
+  margin-bottom: 23px;
+  text-align: center;
+}
+
+.dice-content .game-page-heading h1 {
+  max-width: none;
+  margin: 0;
+  font: 800 clamp(30px, 4vw, 42px) / 1.1 var(--display);
+  letter-spacing: 0.06em;
+}
+
+.dice-content .game-page-heading .modal-intro {
+  margin: 8px 0 0;
+}
+
+.dice-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(270px, 0.85fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.dice-stage-panel,
+.dice-side-panel > section {
+  border: 1px solid #ffffff18;
+  background: linear-gradient(145deg, #1f1f1f, #141414);
+}
+
+.dice-stage-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 22px 24px 18px;
+  background:
+    radial-gradient(
+      ellipse at 50% 36%,
+      color-mix(in srgb, var(--accent) 12%, transparent),
+      transparent 62%
+    ),
+    linear-gradient(145deg, color-mix(in srgb, var(--accent) 8%, #1f1f1f), #141414);
+}
+
+.dice-mode-toggle {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid #ffffff1c;
+  border-radius: 3px;
+  background: #0e0d0b;
+}
+
+.dice-mode-toggle button {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 2px;
+  color: #9b958c;
+  background: transparent;
+  font: 500 9px var(--mono);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+
+.dice-mode-toggle button:hover:not(:disabled) {
+  color: #f0e9dc;
+}
+
+.dice-mode-toggle button.is-active {
+  color: var(--accent-ink);
+  background: linear-gradient(180deg, #ffe49a, #d9ad51);
+}
+
+.dice-mode-toggle button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.dice-table {
+  --die-size: clamp(46px, 12vw, 74px);
+  --die-half-size: calc(var(--die-size) / 2);
+  --roll-duration: 1.15s;
+  --shadow-drop: calc(var(--die-size) / 2 + 6px);
+  position: relative;
+  width: min(400px, 100%);
+  aspect-ratio: 1 / 1;
+  margin: 22px auto 20px;
+  overflow: hidden;
+  border: 1px solid #ffffff12;
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse at 50% 42%, #47151a 0%, #230f11 48%, #100c0c 78%),
+    #100c0c;
+  box-shadow:
+    inset 0 0 0 7px #ffffff05,
+    inset 0 26px 60px #0009,
+    0 16px 34px #0006;
+  transition:
+    box-shadow 0.35s,
+    border-color 0.35s;
+}
+
+.dice-table::before {
+  content: "";
+  position: absolute;
+  inset: 11px;
+  border: 1px solid #ffc8571f;
+  border-radius: 19px;
+  pointer-events: none;
+}
+
+.dice-table::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: 50%;
+  width: 70%;
+  height: 90%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #ff5f6b29, transparent 68%);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.dice-table.is-win {
+  border-color: #ffc85766;
+  box-shadow:
+    inset 0 0 0 7px #ffc85714,
+    inset 0 26px 60px #0009,
+    0 0 34px #ffc85726,
+    0 16px 34px #0006;
+}
+
+.dice-ground-shadow {
+  position: absolute;
+  top: calc(50% + var(--landing-y, 0%) + var(--shadow-drop));
+  left: calc(50% + var(--landing-x, 0%));
+  z-index: 0;
+  width: calc(var(--die-size) * 1.6);
+  height: calc(var(--die-size) * 0.22);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #000c, transparent 70%);
+  filter: blur(6px);
+  opacity: 0.55;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.dice-ground-shadow.is-rolling {
+  animation: dice-ground-shadow var(--roll-duration) cubic-bezier(0.2, 0.72, 0.24, 1)
+    var(--roll-delay, 0s) both;
+}
+
+.dice-set {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.die {
+  --die-rest-rotate: -6deg;
+  --die-rest-tilt: 0deg;
+  --roll-delay: 0s;
+  --throw-start-x: -170%;
+  --throw-start-y: -240%;
+  --spin-x: 720deg;
+  --spin-y: 620deg;
+  --spin-z: -360deg;
+  position: absolute;
+  top: calc(50% + var(--landing-y, 0%));
+  left: calc(50% + var(--landing-x, 0%));
+  display: block;
+  width: var(--die-size);
+  aspect-ratio: 1;
+  margin-top: calc(var(--die-half-size) * -1);
+  margin-left: calc(var(--die-half-size) * -1);
+  perspective: 700px;
+  perspective-origin: 50% 38%;
+  translate: 0 0;
+  scale: 1;
+  transform: rotateX(var(--die-rest-tilt)) rotateZ(var(--die-rest-rotate));
+  transition: box-shadow 0.3s;
+  will-change: translate, scale, opacity;
+}
+
+.die:nth-child(2) {
+  --die-rest-rotate: 7deg;
+  --roll-delay: 0.12s;
+}
+
+.die.is-win {
+  border-radius: 18%;
+  box-shadow:
+    0 0 0 1px #ffc857,
+    0 0 16px #ffc8578c;
+}
+
+.dice-set.is-rolling .die {
+  animation:
+    dice-throw-translate var(--roll-duration) cubic-bezier(0.2, 0.72, 0.24, 1) var(--roll-delay)
+      both,
+    dice-throw-scale var(--roll-duration) cubic-bezier(0.2, 0.72, 0.24, 1) var(--roll-delay) both;
+}
+
+.dice-set.is-rolling .die-cube {
+  animation: dice-cube-tumble var(--roll-duration) cubic-bezier(0.2, 0.72, 0.24, 1)
+    var(--roll-delay) both;
+}
+
+.dice-landings {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  min-height: 30px;
+  margin-top: -2px;
+}
+
+.dice-landing {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border: 1px solid #ffffff14;
+  border-radius: 3px;
+  color: #6f6a63;
+  background: #0e0d0b;
+  font: 8px var(--mono);
+  letter-spacing: 0.08em;
+  opacity: 0.55;
+  transition:
+    opacity 0.25s,
+    color 0.25s,
+    border-color 0.25s,
+    background 0.25s;
+}
+
+.dice-landing.is-landed {
+  border-color: #ffffff2e;
+  color: #d8d1c7;
+  opacity: 1;
+}
+
+.dice-landing.is-win {
+  border-color: #ffc85766;
+  color: var(--accent);
+  background: #1a1409;
+}
+
+.dice-landing-label {
+  color: #8f8982;
+}
+
+.dice-landing.is-landed .dice-landing-label {
+  color: #b3aca2;
+}
+
+.dice-landing-value {
+  min-width: 8px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.dice-landing.is-landed .dice-landing-value {
+  color: #fff;
+}
+
+.dice-result {
+  min-height: 40px;
+  margin: 8px 0 0;
+  color: #aaa49e;
+  text-align: center;
+  font: 9px/1.65 var(--mono);
+  letter-spacing: 0.04em;
+}
+
+.dice-result strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--accent);
+  font: 400 20px/1.15 var(--display);
+  letter-spacing: 0.05em;
+}
+
+.dice-result.is-win {
+  color: #e8d9b4;
+}
+
+.dice-roll-button {
+  width: min(100%, 330px);
+  margin-top: 13px;
+}
+
+.dice-side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.dice-side-panel > section {
+  padding: 13px 15px;
+}
+
+.dice-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  margin-bottom: 8px;
+}
+
+.dice-panel-note {
+  color: #8f8982;
+  font: 7px var(--mono);
+  letter-spacing: 0.09em;
+}
+
+.dice-info-panel p {
+  margin: 8px 0 0;
+  color: #a9a39b;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.dice-balance-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.dice-balance-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-top: 1px solid #ffffff10;
+  color: #c7c0b7;
+  font: 9px var(--mono);
+  transition: color 0.25s;
+}
+
+.dice-balance-list li strong {
+  color: #eae3d9;
+  font-weight: 500;
+  transition: color 0.25s;
+}
+
+.dice-balance-list li.is-winner,
+.dice-balance-list li.is-winner strong {
+  color: var(--accent);
+}
+
+.dice-empty {
+  margin: 8px 0 0;
+  color: #918b83;
+  font-size: 9px;
+}
+
+.dice-history-list {
+  max-height: 190px;
+  padding: 0;
+  margin: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.dice-history-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 0;
+  border-top: 1px solid #ffffff10;
+  color: #a9a39b;
+  font: 8px var(--mono);
+}
+
+.dice-history-mode {
+  flex: none;
+  color: #8f8982;
+}
+
+.dice-history-faces {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.dice-history-die {
+  display: block;
+  width: 18px;
+  aspect-ratio: 1;
+  padding: 2px;
+  border-radius: 4px;
+  background: linear-gradient(145deg, #fffef6, #cfc6ae);
+}
+
+.dice-history-win {
+  color: var(--accent);
+  text-align: right;
+}
+
+.dice-history-loss {
+  color: #7d7770;
+  text-align: right;
+}
+
+@keyframes dice-throw-translate {
+  0% {
+    translate: var(--throw-start-x) var(--throw-start-y);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  52% {
+    translate: 0 9%;
+    animation-timing-function: cubic-bezier(0.28, 0.02, 0.5, 1);
+  }
+  66% {
+    translate: 0 -10%;
+    animation-timing-function: cubic-bezier(0.28, 0.02, 0.5, 1);
+  }
+  80% {
+    translate: 0 4%;
+    animation-timing-function: ease-out;
+  }
+  90% {
+    translate: 0 -2%;
+  }
+  100% {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+
+@keyframes dice-throw-scale {
+  0% {
+    scale: 0.55;
+  }
+  52% {
+    scale: 1.08;
+  }
+  66% {
+    scale: 0.97;
+  }
+  80% {
+    scale: 1.03;
+  }
+  90% {
+    scale: 0.995;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes dice-cube-tumble {
+  0% {
+    transform: rotateX(calc(var(--settle-x) + var(--spin-x)))
+      rotateY(calc(var(--settle-y) + var(--spin-y))) rotateZ(calc(var(--settle-z) + var(--spin-z)));
+  }
+  55% {
+    transform: rotateX(calc(var(--settle-x) + var(--spin-x) * 0.28))
+      rotateY(calc(var(--settle-y) + var(--spin-y) * 0.18))
+      rotateZ(calc(var(--settle-z) + var(--spin-z) * -0.1));
+  }
+  82% {
+    transform: rotateX(calc(var(--settle-x) + 8deg)) rotateY(calc(var(--settle-y) - 6deg))
+      rotateZ(var(--settle-z));
+  }
+  100% {
+    transform: rotateX(var(--settle-x)) rotateY(var(--settle-y)) rotateZ(var(--settle-z));
+  }
+}
+
+@keyframes dice-ground-shadow {
+  0%,
+  10% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  52% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+  70% {
+    opacity: 0.5;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  85% {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+  100% {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dice-set.is-rolling .die,
+  .dice-set.is-rolling .die-cube,
+  .dice-ground-shadow.is-rolling {
+    animation: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .dice-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(250px, 0.8fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .dice-content {
+    padding-top: 25px;
+  }
+
+  .dice-content .game-page-heading {
+    margin-bottom: 17px;
+  }
+
+  .dice-content .game-page-heading h1 {
+    font-size: 29px;
+  }
+
+  .dice-content .game-page-heading .modal-intro {
+    max-width: 290px;
+    margin: 7px auto 0;
+    line-height: 1.6;
+  }
+
+  .dice-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .dice-stage-panel {
+    padding: 16px 12px 13px;
+  }
+
+  .dice-mode-toggle {
+    width: 100%;
+  }
+
+  .dice-mode-toggle button {
+    flex: 1;
+  }
+
+  .dice-table {
+    --die-size: clamp(38px, 18vw, 58px);
+    margin: 16px auto;
+    border-radius: 20px;
+  }
+
+  .dice-table::before {
+    inset: 8px;
+    border-radius: 14px;
+  }
+
+  .dice-side-panel > section {
+    padding: 12px;
+  }
+
+  .dice-history-list {
+    max-height: 150px;
+  }
+}
