@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import CaseGamePage from "./games/CaseGamePage/CaseGamePage";
 import RouletteGamePage from "./games/RouletteGamePage/RouletteGamePage";
 import LuckyWheelGamePage from "./games/LuckyWheelGamePage/LuckyWheelGamePage";
 import SlotGamePage from "./games/SlotGamePage/SlotGamePage";
@@ -26,15 +25,6 @@ type Game = {
 };
 
 const games: Game[] = [
-  {
-    title: "Neon vault",
-    category: "CASE OPENING",
-    description: "One case. A hundred possibilities.",
-    style: "vault",
-    symbol: "✳",
-    tag: "PLAY NOW",
-    playable: true,
-  },
   {
     title: "Roulette Wheel",
     category: "ROULETTE TABLE",
@@ -216,11 +206,7 @@ function App() {
     if (selectedGame.plinko) return <PlinkoGamePage onClose={onClose} />;
     if (selectedGame.mines) return <MinesGamePage onClose={onClose} />;
     if (selectedGame.blackjack) return <BlackjackGamePage onClose={onClose} />;
-    return selectedGame.playable ? (
-      <CaseGamePage onClose={onClose} />
-    ) : (
-      <ComingSoonPage game={selectedGame} onClose={onClose} />
-    );
+    return <ComingSoonPage game={selectedGame} onClose={onClose} />;
   }
 
   return (

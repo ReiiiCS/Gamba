@@ -6,7 +6,7 @@ import {
 } from "./usePersistentBalance";
 
 export type GameBalanceId =
-  "cases" | "roulette" | "luckywheel" | "slots" | "plinko" | "mines" | "blackjack";
+  "roulette" | "luckywheel" | "slots" | "plinko" | "mines" | "blackjack";
 
 type GameBalanceFormat = "number" | "luckywheel";
 
@@ -23,13 +23,6 @@ export type GameBalanceTarget = {
  * directly to these keys, so the award shows up the next time that game opens.
  */
 export const GAME_BALANCE_TARGETS: readonly GameBalanceTarget[] = [
-  {
-    id: "cases",
-    name: "Neon Vault",
-    storageKey: "playroom.balance.cases.v1",
-    startingBalance: 1000,
-    format: "number",
-  },
   {
     id: "roulette",
     name: "Roulette Wheel",

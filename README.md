@@ -1,8 +1,8 @@
 # PLAYROOM
 
-PLAYROOM is a free-to-play, browser-based game discovery and play space built with React, TypeScript, and Vite. It recreates the anticipation and style of familiar game experiences—opening a case, spinning a wheel, dropping a ball, or drawing a hand—without asking visitors to wager real money.
+PLAYROOM is a free-to-play, browser-based game discovery and play space built with React, TypeScript, and Vite. It recreates the anticipation and style of familiar game experiences—spinning a wheel, dropping a ball, or drawing a hand—without asking visitors to wager real money.
 
-Choose from seven live games, each designed for quick, low-pressure play. Chips are only a game mechanic, progress stays in the current browser profile, and every round can be enjoyed for the thrill of the reveal or the satisfaction of learning how the odds work. Some visual effects and coming-soon cards round out the experience, but only the live games are playable.
+Choose from six live games, each designed for quick, low-pressure play. Chips are only a game mechanic, progress stays in the current browser profile, and every round can be enjoyed for the thrill of the reveal or the satisfaction of learning how the odds work. Some visual effects and coming-soon cards round out the experience, but only the live games are playable.
 
 ## A clear for-fun notice
 
@@ -17,10 +17,6 @@ PLAYROOM is an entertainment project, not a gambling service. It is built for fu
 The percentages in this README describe theoretical return or probability over many rounds. They are educational and are not a guarantee of what any individual player will receive.
 
 ## Games in the Playroom
-
-### Neon Vault
-
-Neon Vault is a case-opening experience with Starter, Neon, and Royal cases costing 100, 250, and 500 virtual chips. Each prize has a fixed weight, so the probability of receiving it is its weight divided by the prize pool's total weight. Chip-prize RTP is 76.0% for Starter, 75.6% for Neon, and 84.0% for Royal; Epic badges and Legendary keys are included for collection or display and pay no chips. The exact odds for every item are shown in the prize pool before opening a case.
 
 ### Roulette Wheel
 
@@ -48,7 +44,7 @@ Neon Blackjack follows familiar 21 rules: natural blackjack pays 3:2, an ordinar
 
 ### Dice Chip Bonus
 
-The Dice Chip Bonus is a separate bonus table rather than one of the seven games. Choose one die or two, then roll: a 6 with one die doubles the chip balance of a randomly chosen game, and double six with two dice multiplies a randomly chosen game's balance by x5. Rolls are free and have no stake. The award is written to that game's own virtual balance, so it is waiting there the next time the game is opened. Like every other number in the playroom, these chips are pretend currency with no monetary value.
+The Dice Chip Bonus is a separate bonus table rather than one of the six games. Choose one die or two, then roll: a 6 with one die doubles the chip balance of a randomly chosen game, and double six with two dice multiplies a randomly chosen game's balance by x5. Rolls are free and have no stake. The award is written to that game's own virtual balance, so it is waiting there the next time the game is opened. Like every other number in the playroom, these chips are pretend currency with no monetary value.
 
 ## What is stored in the browser
 

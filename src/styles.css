@@ -96,17 +96,6 @@ h1 em, .section-heading h2 em, .manifesto h2 em { color: var(--accent); font-sty
 .game-grid > .game-card:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 4.4; }
 .game-card { position: relative; display: block; isolation: isolate; width: 100%; min-width: 0; aspect-ratio: 2.2; overflow: hidden; padding: 20px; text-align: left; border: 1px solid #d3a64a; border-radius: 2px; background: #1f1f1f; cursor: pointer; transition: transform .25s, border-color .25s, box-shadow .25s; }
 .game-card:hover { z-index: 1; transform: translateY(-5px); border-color: #ffe49a; box-shadow: 0 0 0 1px #d3a64a, 0 0 18px #d3a64a55; }
-.art-vault {
-  --art-a: #e50914;
-  --art-b: #4a0206;
-  background:
-    linear-gradient(90deg, #141414f5 0%, #141414d9 32%, transparent 68%),
-    radial-gradient(circle at 78% 50%, #0b0b0b 0 7%, #e50914 7.5% 8.5%, transparent 9%),
-    radial-gradient(circle at 78% 50%, transparent 0 34%, #d3a64a66 34.5% 35.5%, transparent 36%),
-    repeating-conic-gradient(from 0deg at 78% 50%, #ffffff14 0deg 4deg, transparent 4deg 30deg),
-    radial-gradient(ellipse at 78% 50%, #e5091440, transparent 45%),
-    linear-gradient(135deg, #7a0710, #1a1a1a 75%);
-}
 .art-wish {
   --art-a: #72c9ff;
   --art-b: #24144f;
@@ -250,17 +239,6 @@ h1 em, .section-heading h2 em, .manifesto h2 em { color: var(--accent); font-sty
 .site-footer > a:last-child:hover { color: var(--accent); }
 
 .game-page { min-height: 100vh; min-height: 100svh; padding: 0 6.1%; background: radial-gradient(ellipse at 50% 33%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 48%), #141414; animation: fade-in .2s ease-out; }
-.case-page {
-  --accent: #e50914;
-  --accent-ink: #ffffff;
-  background-color: #090b12;
-  background-image:
-    radial-gradient(ellipse at 82% 18%, #e5091426, transparent 38%),
-    radial-gradient(ellipse at 12% 78%, #6518a51c, transparent 40%),
-    linear-gradient(#ffffff08 1px, transparent 1px),
-    linear-gradient(90deg, #ffffff08 1px, transparent 1px);
-  background-size: auto, auto, 48px 48px, 48px 48px;
-}
 .roulette-page { --accent: #d6b34e; --accent-ink: #1b1405; }
 .slot-page { --accent: #df39f2; --accent-ink: #1b0420; }
 .plinko-page { --accent: #38aaff; --accent-ink: #04141f; }

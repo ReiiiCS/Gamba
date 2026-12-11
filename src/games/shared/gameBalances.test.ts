@@ -30,9 +30,9 @@ function target(id: GameBalanceId) {
 
 describe("cross-game balances", () => {
   it("registers every playable game", () => {
-    expect(GAME_BALANCE_TARGETS).toHaveLength(7);
-    expect(new Set(GAME_BALANCE_TARGETS.map((game) => game.id)).size).toBe(7);
-    expect(new Set(GAME_BALANCE_TARGETS.map((game) => game.storageKey)).size).toBe(7);
+    expect(GAME_BALANCE_TARGETS).toHaveLength(6);
+    expect(new Set(GAME_BALANCE_TARGETS.map((game) => game.id)).size).toBe(6);
+    expect(new Set(GAME_BALANCE_TARGETS.map((game) => game.storageKey)).size).toBe(6);
   });
 
   it("reads missing balances from the game's starting balance", () => {
@@ -70,7 +70,7 @@ describe("cross-game balances", () => {
     storage.setItem(wheel.storageKey, "not-json");
 
     expect(readGameBalance(wheel, storage)).toBe(wheel.startingBalance);
-    expect(readGameBalance(target("cases"), storage)).toBe(1000);
+    expect(readGameBalance(target("slots"), storage)).toBe(1000);
   });
 
   it("multiplies the chosen game's current balance", () => {
@@ -86,25 +86,27 @@ describe("cross-game balances", () => {
 
   it("clamps awards to a safe integer", () => {
     const storage = createStorage();
-    const cases = target("cases");
-    writeGameBalance(cases, Number.MAX_SAFE_INTEGER, storage);
+    const mines = target("mines");
+    writeGameBalance(mines, Number.MAX_SAFE_INTEGER, storage);
 
-    const award = applyMultiplier(cases, 5, storage);
+    const award = applyMultiplier(mines, 5, storage);
 
     expect(award.next).toBe(Number.MAX_SAFE_INTEGER);
-    expect(readGameBalance(cases, storage)).toBe(Number.MAX_SAFE_INTEGER);
+    expect(readGameBalance(mines, storage)).toBe(Number.MAX_SAFE_INTEGER);
   });
 
   it("picks a game from a deterministic random index", () => {
     expect(pickRandomTarget(undefined, () => 0).id).toBe(GAME_BALANCE_TARGETS[0].id);
-    expect(pickRandomTarget(undefined, () => 6).id).toBe(GAME_BALANCE_TARGETS[6].id);
+    expect(pickRandomTarget(undefined, () => GAME_BALANCE_TARGETS.length - 1).id).toBe(
+      GAME_BALANCE_TARGETS[GAME_BALANCE_TARGETS.length - 1].id,
+    );
   });
 
   it("awards a multiplier to a random game", () => {
     const storage = createStorage();
     const award = awardRandomGame(2, { storage, randomIndex: () => 0 });
 
-    expect(award.target.id).toBe("cases");
+    expect(award.target.id).toBe(GAME_BALANCE_TARGETS[0].id);
     expect(award.previous).toBe(1000);
     expect(award.next).toBe(2000);
     expect(readGameBalance(award.target, storage)).toBe(2000);
@@ -117,7 +119,7 @@ describe("cross-game balances", () => {
     const balances = readAllGameBalances(storage);
     const roulette = balances.find((entry) => entry.target.id === "roulette");
 
-    expect(balances).toHaveLength(7);
+    expect(balances).toHaveLength(6);
     expect(roulette?.balance).toBe(3400);
   });
 });
