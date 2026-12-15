@@ -6,7 +6,7 @@ import {
 } from "./usePersistentBalance";
 
 export type GameBalanceId =
-  "roulette" | "luckywheel" | "slots" | "plinko" | "mines" | "blackjack";
+  "roulette" | "luckywheel" | "slots" | "plinko" | "mines" | "blackjack" | "crash";
 
 type GameBalanceFormat = "number" | "luckywheel";
 
@@ -62,6 +62,13 @@ export const GAME_BALANCE_TARGETS: readonly GameBalanceTarget[] = [
     id: "blackjack",
     name: "Neon Blackjack",
     storageKey: "gamba_blackjack_balance_v1",
+    startingBalance: 1000,
+    format: "number",
+  },
+  {
+    id: "crash",
+    name: "Sky Crash",
+    storageKey: "playroom.balance.crash.v1",
     startingBalance: 1000,
     format: "number",
   },

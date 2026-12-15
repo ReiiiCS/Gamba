@@ -207,8 +207,22 @@ h1 em, .section-heading h2 em, .manifesto h2 em { color: var(--accent); font-sty
     radial-gradient(ellipse at 78% 45%, #d4af3726, transparent 45%),
     linear-gradient(135deg, #0a3528, #0a0a0a 80%);
 }
+.game-card.art-crash {
+  --art-a: #38aaff;
+  --art-b: #04141f;
+  background:
+    linear-gradient(90deg, #141414f2 0%, #141414cc 32%, transparent 68%),
+    radial-gradient(circle at 88% 18%, #ff8a8a 0 2px, transparent 3px),
+    radial-gradient(circle at 82% 26%, #ffb36b 0 2px, transparent 3px),
+    linear-gradient(28deg, transparent 0 52%, #38aaff22 52% 53%, transparent 53% 58%, #38aaff33 58% 59%, transparent 59%),
+    linear-gradient(18deg, transparent 0 54%, #4bd9a555 54% 56%, transparent 56%),
+    radial-gradient(ellipse at 78% 70%, #38aaff33, transparent 42%),
+    repeating-linear-gradient(90deg, #38aaff18 0 1px, transparent 1px 10%),
+    repeating-linear-gradient(0deg, #38aaff18 0 1px, transparent 1px 18%),
+    linear-gradient(135deg, #0b2740, #0a1018 78%);
+}
 .game-card.art-luckywheel { --art-a: #ff9f1c; --art-b: #3a1a05; background: conic-gradient(from -15deg at 78% 48%, #e5484d 0deg 30deg, #f5a524 30deg 60deg, #2f9e44 60deg 90deg, #1c7ed6 90deg 120deg, #7048e8 120deg 150deg, #d6336c 150deg 180deg, #e5484d 180deg 210deg, #f5a524 210deg 240deg, #2f9e44 240deg 270deg, #1c7ed6 270deg 300deg, #7048e8 300deg 330deg, #d6336c 330deg 360deg), #17120c; }
-.game-card.art-roulette .card-art-symbol, .game-card.art-plinko .card-art-symbol, .game-card.art-luckywheel .card-art-symbol { display: none; }
+.game-card.art-roulette .card-art-symbol, .game-card.art-plinko .card-art-symbol, .game-card.art-luckywheel .card-art-symbol, .game-card.art-crash .card-art-symbol { display: none; }
 .card-art-symbol { position: absolute; top: 50%; right: 7%; font: 120px/1 var(--display); color: #ffffff8c; text-shadow: 0 0 35px #fff7, 0 8px 24px #0008; transform: translateY(-50%) rotate(8deg); transition: transform .3s; }
 .art-slots .card-art-symbol { top: 50%; right: 6%; font-size: clamp(58px, 6vw, 80px); letter-spacing: -.12em; color: #7a2f16; text-shadow: 0 1px 0 #fff6, 0 6px 16px #0006; transform: translateY(-50%) rotate(-5deg); }
 .game-card:hover .card-art-symbol { transform: translateY(-50%) rotate(0) scale(1.06); }

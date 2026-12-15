@@ -30,9 +30,10 @@ function target(id: GameBalanceId) {
 
 describe("cross-game balances", () => {
   it("registers every playable game", () => {
-    expect(GAME_BALANCE_TARGETS).toHaveLength(6);
-    expect(new Set(GAME_BALANCE_TARGETS.map((game) => game.id)).size).toBe(6);
-    expect(new Set(GAME_BALANCE_TARGETS.map((game) => game.storageKey)).size).toBe(6);
+    expect(GAME_BALANCE_TARGETS).toHaveLength(7);
+    expect(new Set(GAME_BALANCE_TARGETS.map((game) => game.id)).size).toBe(7);
+    expect(new Set(GAME_BALANCE_TARGETS.map((game) => game.storageKey)).size).toBe(7);
+    expect(GAME_BALANCE_TARGETS.some((game) => game.id === "crash")).toBe(true);
   });
 
   it("reads missing balances from the game's starting balance", () => {
@@ -119,7 +120,7 @@ describe("cross-game balances", () => {
     const balances = readAllGameBalances(storage);
     const roulette = balances.find((entry) => entry.target.id === "roulette");
 
-    expect(balances).toHaveLength(6);
+    expect(balances).toHaveLength(7);
     expect(roulette?.balance).toBe(3400);
   });
 });

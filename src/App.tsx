@@ -5,6 +5,7 @@ import SlotGamePage from "./games/SlotGamePage/SlotGamePage";
 import PlinkoGamePage from "./games/PlinkoGamePage/PlinkoGamePage";
 import MinesGamePage from "./games/MinesGamePage/MinesGamePage";
 import BlackjackGamePage from "./games/BlackjackGamePage/BlackjackGamePage";
+import CrashGamePage from "./games/CrashGamePage/CrashGamePage";
 import DiceBonusPage from "./games/DiceBonusPage/DiceBonusPage";
 import DiceFace from "./games/DiceBonusPage/DiceFace";
 
@@ -22,6 +23,7 @@ type Game = {
   plinko?: boolean;
   mines?: boolean;
   blackjack?: boolean;
+  crash?: boolean;
 };
 
 const games: Game[] = [
@@ -84,6 +86,16 @@ const games: Game[] = [
     tag: "PLAY NOW",
     playable: true,
     blackjack: true,
+  },
+  {
+    title: "Sky crash",
+    category: "CRASH",
+    description: "Ride the multiplier. Cash out before it breaks.",
+    style: "crash",
+    symbol: "↗",
+    tag: "PLAY NOW",
+    playable: true,
+    crash: true,
   },
   {
     title: "Wishbound",
@@ -206,6 +218,7 @@ function App() {
     if (selectedGame.plinko) return <PlinkoGamePage onClose={onClose} />;
     if (selectedGame.mines) return <MinesGamePage onClose={onClose} />;
     if (selectedGame.blackjack) return <BlackjackGamePage onClose={onClose} />;
+    if (selectedGame.crash) return <CrashGamePage onClose={onClose} />;
     return <ComingSoonPage game={selectedGame} onClose={onClose} />;
   }
 
@@ -244,7 +257,7 @@ function App() {
             <br />
             GOES A LONG WAY
           </div>
-          <div className="hero-art-index">01 — 06</div>
+          <div className="hero-art-index">01 — 07</div>
         </div>
         <div className="hero-copy">
           <div className="eyebrow">
@@ -268,7 +281,7 @@ function App() {
           </div>
         </div>
         <div className="hero-count">
-          <span>01</span> / 06
+          <span>01</span> / 07
         </div>
       </section>
 
@@ -306,7 +319,7 @@ function App() {
             </h2>
           </div>
           <span className="game-count">
-            06 LIVE GAMES <i /> 03 IN THE WORKS
+            07 LIVE GAMES <i /> 03 IN THE WORKS
           </span>
         </div>
         <div className="game-grid">
